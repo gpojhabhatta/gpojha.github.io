@@ -118,3 +118,8 @@ main .tint .btn:hover{color:white;background:var(--green)}
 .subject:nth-child(3n){border-right:none;padding-right:0}
 }
 @media(min-width:741px){.tools input{max-width:500px}}
+.back-link{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 16px;border:1px solid;border-radius:6px;font:700 15px Manrope;color:var(--green)}
+.back-link span{font:21px/1 DM}
+.banner .back-link{color:var(--mint);border-color:#a1eed480;margin-bottom:20px}
+.back-link:hover,.banner .back-link:hover{background:var(--mint);color:var(--deep);text-decoration:none}
+.back-end{padding-block:24px 38px}

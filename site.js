@@ -28,3 +28,16 @@ if(get('next')){
  get('next').onclick=()=>move(1);
  get('prev').onclick=()=>move(-1);
 }
+
+const previousPage = document.referrer && new URL(document.referrer);
+const siteRoot = new URL('.', location.href);
+if (previousPage && previousPage.href.startsWith(siteRoot.href) && history.length > 1) {
+  document.querySelectorAll('.back-link').forEach(link => {
+    link.href = previousPage.href;
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      history.back();
+    });
+  });
+}
