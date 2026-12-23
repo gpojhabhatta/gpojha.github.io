@@ -123,3 +123,29 @@ main .tint .btn:hover{color:white;background:var(--green)}
 .banner .back-link{color:var(--mint);border-color:#a1eed480;margin-bottom:20px}
 .back-link:hover,.banner .back-link:hover{background:var(--mint);color:var(--deep);text-decoration:none}
 .back-end{padding-block:24px 38px}
+
+@media(min-width:1001px){nav{gap:clamp(13px,1.55vw,27px)}}
+@media(min-width:1001px) and (max-width:1210px){.bar{width:96%}nav{font-size:14px;gap:12px}nav .cv{padding:10px}.brand{font-size:21px}}
+.connections,.grant{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}
+.connections{padding:60px 0;border-bottom:1px solid var(--edge)}
+.connections h2,.grant h2,.directory .heading h2{font-size:clamp(26px,2.4vw,37px)}
+.connections>div{height:100%;display:flex;flex-direction:column;align-items:start}
+.connections p,.grant p{margin-top:0}.connections .source{margin-top:auto}
+.grant{grid-template-columns:1.6fr 1fr;align-items:center;background:#eff5f2;padding:4%;border-radius:8px;margin-bottom:56px}
+.grant h3{color:var(--green);font-size:clamp(24px,2.6vw,40px)}
+.funding article{border-top:1px solid var(--edge);margin:28px 0;padding:12px 0;overflow-wrap:anywhere}
+.directory .heading{gap:12px;flex-wrap:wrap}.directory .tools{margin:0;max-width:100%}
+#total{font-weight:bold;color:var(--green)}
+.partner{border-top:1px solid var(--edge)}
+.partner summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;font:700 19px Manrope;padding:21px 0}
+.partner summary::-webkit-details-marker{display:none}
+.partner summary:after{content:'+';font:24px DM;color:var(--green)}
+.partner[open] summary:after{content:'−'}
+.partner summary:hover{color:var(--green)}
+.partner em{display:block;font:15px/1.5 DM;color:#516662;margin-top:5px}
+.partner strong{font:700 15px Manrope;color:var(--green);margin-left:auto;white-space:nowrap}
+.partner ul{margin:0 0 24px;padding:8px 3%;background:#eff5f2}
+.partner li{display:flex;gap:18px;padding:14px 0;overflow-wrap:anywhere}
+.partner li+li{border-top:1px solid var(--edge)}
+.partner b{color:var(--green)}
+@media(max-width:740px){.connections,.grant{grid-template-columns:1fr;gap:36px}.partner summary{font-size:16px;gap:10px}.partner em,.partner strong{font-size:13px}.partner li{font-size:15px;gap:10px}.grant{padding:24px 18px}}

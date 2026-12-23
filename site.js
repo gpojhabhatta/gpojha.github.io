@@ -41,3 +41,24 @@ if (previousPage && previousPage.href.startsWith(siteRoot.href) && history.lengt
     });
   });
 }
+
+if(get('partners')){
+ const list=get('partners'), items=Array.from(list.children);
+ const normalize=text=>text.toLowerCase().replace(/[‐–-]/g,' ');
+ const names=items.map(item=>({item,name:item.querySelector('summary span').firstChild.textContent,terms:normalize(item.textContent)}));
+ function searchPeople(){
+  const words=normalize(get('coauthor').value.trim()).split(/\s+/);
+  let count=0;
+  for(const {item,terms} of names){
+   item.hidden=!words.every(word=>terms.includes(word));
+   if(!item.hidden) count++;
+  }
+  get('total').textContent=count?count+' of '+items.length+' coauthor entries':'No matches. Try a different name, institution or keyword.';
+ }
+ get('coauthor').oninput=searchPeople;
+ get('order').onchange=()=>{
+  const sorted=get('order').value==='name'?[...names].sort((a,b)=>a.name.localeCompare(b.name)):names;
+  list.replaceChildren(...sorted.map(entry=>entry.item));
+ };
+ window.addEventListener('pageshow',()=>{get('order').onchange();searchPeople()});
+}
