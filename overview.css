@@ -28,3 +28,4 @@ main .overview h2,main .themes h2,.recent h2{margin:0 0 24px}
 .intro img{float:right;width:24%;margin:0 0 16px 16px}
 }
 .stats{background:#eff6f3}
+.cover .micro img{inset:0;width:100%;height:100%;object-fit:cover}
