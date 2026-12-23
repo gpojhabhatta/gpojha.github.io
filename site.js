@@ -17,3 +17,14 @@ if(get('query')){
  window.addEventListener('pageshow',update);
  update();
 }
+if(get('next')){
+ const figures=[...document.querySelectorAll('.gallery')];
+ let current=0;
+ function move(delta){
+  current=(current+delta+figures.length)%figures.length;
+  figures.forEach((f,i)=>f.hidden=i!==current);
+  get('number').textContent=String(current+1).padStart(2,'0')+' / 05';
+ }
+ get('next').onclick=()=>move(1);
+ get('prev').onclick=()=>move(-1);
+}
